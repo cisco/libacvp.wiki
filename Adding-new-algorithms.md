@@ -4,7 +4,7 @@ Here are the code touch-points when adding new algorithm support to the libacvp 
 
 1. Add new algorithm to the ACVP_CIPHER struct in acvp.h with a consistent name (usually ACVP_<alg_name>) as well as to ACVP_CAP_TYPE in acvp_lcl.h
 
-2. #define the string name for the algorithm in acvp_lcl.h with a consistent name (usualy ACVP_ALG_<alg_name>. The strings that are compatible with the NIST ACVP server can be found in https://github.com/usnistgov/ACVP/blob/master/artifacts/draft-vassilev-acvp-iana-00.txt
+2. #define the string name for the algorithm in acvp_lcl.h with a consistent name (usually ACVP_ALG_<alg_name>. The strings that are compatible with the NIST ACVP server can be found in https://github.com/usnistgov/ACVP/blob/master/artifacts/draft-vassilev-acvp-iana-00.txt
     * if the new algorithm is split into modes, you can follow the example of DSA, RSA, KDF, etc (look in alg_tbl in acvp.c for more) to include those
 
 3. Define a new structure for the <alg_name> test case in acvp.h with a consistent name (usually ACVP_<alg_name>_TC). Then add this test case type to the ACVP_TEST_CASE union also defined in acvp.h. For a simple example, look for ACVP_HASH_TC in acvp.h. This structure will hold all of the attributes of a vector test for that algorithm.
