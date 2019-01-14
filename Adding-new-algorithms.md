@@ -1,6 +1,6 @@
 When adding a new algorithm, it may be the most helpful to follow the example of an algorithm that is already supported in the library.
 
-Here are the code touch-points when adding new algorithm support to the libacvp client library:
+Here is a step by step guide to the code touch-points when adding new algorithm support to the libacvp client library: (summary table is at the bottom)
 
 1. Add new algorithm to the ACVP_CIPHER struct in acvp.h with a consistent name (usually ACVP_<alg_name>) as well as to ACVP_CAP_TYPE in acvp_lcl.h
 
@@ -39,5 +39,12 @@ Here are the code touch-points when adding new algorithm support to the libacvp 
 8. Add the new algorithm to the example application:
     * add support for a new algorithm in the app by adding a new alg into APP_CONFIG, adding a flag in ingest_cli within app/app_main.c and add your new flag to the print_usage method
     * in main(), check the config and call a newly defined method called enable_<alg_name> (you can look at examples from other algs here). Your new method will call all of the relevant API: set the preqrequisities, enable the algorithm, set parameters
-    * define a new method that takes ACVP_TEST_CASE as a parameter and does the cryptographic processing. This method is called app_<alg_name>_handler, and it is passed to the acvp_cap_<alg_name>_enable API to register a callback with the library
+    * define a new method that takes ACVP_TEST_CASE as a parameter and does the cryptographic processing. This method is called app_<alg_name>\_handler, and it is passed to the acvp_cap_<alg_name>_enable API to register a callback with the library
         - examples of these handlers can be seen by looking at the correspondingly named function for other algorithms. The method will use the appropriate vector set information that the library populated, call the cryptographic API, and populate relevant answers to be validated by the server
+
+
+
+| Filename | Additions |
+| --- | --- |
+| src/acvp.h | add alg to ACVP_CIPHER <br> create test case struct <br> add to ACVP_TEST_CASE union <br> add acvp_cap_<alg name>_enable, acvp_cap_<alg name>_set_parm and other API <br> any necessary parameter enums |
+| src/acvp_lcl.h | add alg to ACVP_CAP_TYPE <br> #define ACVP_ALG_<alg_name> string name <br> acvp_<alg_name>_kat_handler forward declaration <br> define an ACVP_<alg_name>_CAP struct <br> add cap struct to ACVP_CAPS_LIST union |
