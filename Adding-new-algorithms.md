@@ -29,8 +29,15 @@ Here are the code touch-points when adding new algorithm support to the libacvp 
         - enums for parameters will be defined in acvp.h, for example look for ACVP_KDF135_SRTP_PARAM in acvp.h
 
 7. Now we need to add the new algorithm to the part of the library that builds the JSON registration. This is kicked off with the acvp_register API in acvp.c but leverages code in acvp_build_register.c as well as structures in acvp_lcl.h
+    * add the new algorithm to the switch inside acvp_validate_prereq_val in acvp_capabilities.c with the corresponding algorithms that are considered valid prereqs for your algorithm
     * define an ACVP_<alg_name>_CAP struct in acvp_lcl.h, then add it to the union within ACVP_CAPS_LIST in acvp_lcl.h. This will hold all the parameters relevant to the algorithm you want to test
     * add the new algorithm to the switch in acvp_build_test_session in acvp_build_register.c
     * define a method that build the json for your algorithm, usually acvp_build_<alg_name>_register_cap. The existing supported algorithms in that method will have multiple simple examples (hash or hmac) as well as a few that are more complex, for example DSA also takes the mode as a parameter to this method.
         - this json should be built according to the specifications to the new algorithm (remember, for NIST ACVP server support, these are defined in https://github.com/usnistgov/ACVP/tree/master/artifacts)
         - you can look in the methods defined for other algorithms to see which json API are available and how they are used. parson.h also defines the entire json building/parsing API
+
+8. Add the new algorithm to the example application:
+    * add support for a new algorithm in the app by adding a new alg into APP_CONFIG, adding a flag in ingest_cli within app/app_main.c and add your new flag to the print_usage method
+    * in main(), check the config and call a newly defined method called enable_<alg_name> (you can look at examples from other algs here). Your new method will call all of the relevant API: set the preqrequisities, enable the algorithm, set parameters
+    * define a new method that takes ACVP_TEST_CASE as a parameter and does the cryptographic processing. This method is called app_<alg_name>_handler, and it is passed to the acvp_cap_<alg_name>_enable API to register a callback with the library
+        - examples of these handlers can be seen by looking at the correspondingly named function for other algorithms. The method will use the appropriate vector set information that the library populated, call the cryptographic API, and populate relevant answers to be validated by the server
