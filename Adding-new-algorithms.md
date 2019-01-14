@@ -52,4 +52,6 @@ Here is a step by step guide to the code touch-points when adding new algorithm 
 | src/acvp_lcl.h | add alg to ACVP_CAP_TYPE <br> #define ACVP_ALG_<alg_name> string name <br> acvp_<alg_name>_kat_handler forward declaration <br> define an ACVP_<alg_name>_CAP struct <br> add cap struct to ACVP_CAPS_LIST union |
 | src/acvp_<alg_name>.c | new file containing kat handler and tc manipulation API |
 | src/acvp.c | add alg to alg_tbl <br> add acvp_cap_free_<alg_name> and invoke in acvp_free_test_session |
-| src/acvp_capabilities.c | |
+| src/acvp_capabilities.c | add acvp_cap_<alg_name>_enable <br> update acvp_cap_list_append to support new alg <br> update acvp_validate_prereq_val with new alg and valid prereqs |
+| src/acvp_build_register.c | add alg to switch in acvp_build_test_session <br> write acvp_build_<alg_name>_register_cap |
+| app/app_main.c | add alg to APP_CONFIG <br> add flag to ingest_cli and print_usage <br> add enable_<alg name> which calls registration API <br> write app_<alg_name>_handler |
